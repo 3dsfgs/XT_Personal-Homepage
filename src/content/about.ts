@@ -1,7 +1,7 @@
 /**
  * “关于我”页面的配置。
  * 正文段落来自 src/content/blog/welcome.md（按 ## 标题拆分），
- * 这里只放 Markdown 表达不了的东西：段落映射、轮播卡片、专利列表。
+ * 这里只放 Markdown 表达不了的东西：段落映射、轮播卡片、专利与开源项目。
  */
 
 export type Lang = "zh" | "en";
@@ -24,7 +24,7 @@ export type Patent = {
 };
 
 export type PastCardConfig = {
-  kind?: "patents";
+  kind?: "patents" | "current";
   date?: string;
   title: I18n;
   body: I18n;
@@ -32,6 +32,7 @@ export type PastCardConfig = {
   postSlug?: string;
   /** 没有关联文章时的兜底图片 */
   image?: string;
+  imageFit?: "cover" | "contain";
   link?: { href: string; label: I18n };
 };
 
@@ -44,45 +45,93 @@ export const patents: Patent[] = [
     number: "CN116342849B",
     title: { zh: "在三维网格上生成牙模倒凹区域的方法", en: "Generating undercut regions on 3D dental meshes" },
     status: { zh: "已授权", en: "Granted" },
-    role: { zh: "第一设计人", en: "Lead inventor" },
+    role: { zh: "第一发明人", en: "First-named inventor" },
     href: patentUrl("CN116342849B"),
   },
   {
     number: "CN115861547B",
     title: { zh: "一种基于投影的模型表面样条线生成方法", en: "Projection-based spline generation on model surfaces" },
     status: { zh: "已授权", en: "Granted" },
-    role: { zh: "第二设计人", en: "Co-inventor" },
+    role: { zh: "第二发明人", en: "Second-named inventor" },
     href: patentUrl("CN115861547B"),
   },
   {
     number: "CN115661374B",
     title: { zh: "一种基于空间划分和模型体素化的快速检索方法", en: "Fast retrieval via spatial partitioning and voxelization" },
     status: { zh: "已授权", en: "Granted" },
-    role: { zh: "第二设计人", en: "Co-inventor" },
+    role: { zh: "第二发明人", en: "Second-named inventor" },
     href: patentUrl("CN115661374B"),
   },
   {
     number: "CN115797599B",
     title: { zh: "基于标注网格和Kennedy分类的基牙选择匹配方法", en: "Abutment matching with annotated meshes and Kennedy classification" },
     status: { zh: "已授权", en: "Granted" },
-    role: { zh: "第一设计人", en: "Lead inventor" },
+    role: { zh: "第一发明人", en: "First-named inventor" },
     href: patentUrl("CN115797599B"),
   },
   {
     number: "CN115826836A",
     title: { zh: "一种基于广度优先搜索的三维标注方法", en: "3D annotation based on breadth-first search" },
     status: { zh: "驳回", en: "Rejected" },
-    role: { zh: "第二设计人", en: "Co-inventor" },
+    role: { zh: "第二发明人", en: "Second-named inventor" },
     href: patentUrl("CN115826836A"),
   },
   {
     number: null,
     title: { zh: "一种基于光线追踪的数据标注方法（2024-12-26 提交）", en: "Ray-tracing based data annotation (filed 2024-12-26)" },
     status: { zh: "未知", en: "Pending" },
-    role: { zh: "第一设计人", en: "Lead inventor" },
+    role: { zh: "第一发明人", en: "First-named inventor" },
     href: null,
   },
 ];
+
+export const openSourceProjects = [
+  {
+    repo: "Fermat_Cam_Path",
+    title: { zh: "三维费马螺旋路径", en: "3D Fermat spiral paths" },
+    body: {
+      zh: "用一条连续路径覆盖三维网格，探索曲面精加工中的刀路规划。",
+      en: "Covering a 3D mesh with a continuous path, exploring toolpath planning for surface finishing.",
+    },
+    image: "/images/projects/fermat-path.png",
+    imageAlt: {
+      zh: "三维模型表面上的连续费马螺旋路径",
+      en: "Connected Fermat spiral paths on a 3D model",
+    },
+  },
+  {
+    repo: "MedVoxel_Slice",
+    title: { zh: "体数据切片与可视化", en: "Volume slicing and visualization" },
+    body: {
+      zh: "用 VTK 将三维体数据与正交切片放在同一界面，支持沿 X、Y、Z 方向交互查看。",
+      en: "A VTK demo bringing volume rendering and orthogonal slices into one interface, with interactive X, Y and Z slicing.",
+    },
+    image: "/images/projects/medical-slices.png",
+    imageAlt: {
+      zh: "体数据切片工具中的断层图与三维体绘制",
+      en: "Cross-sectional views and volume rendering in the slicing tool",
+    },
+  },
+  {
+    repo: "Finite_Element_Display",
+    title: { zh: "有限元模型抽壳", en: "Finite element shell extraction" },
+    body: {
+      zh: "从有限元数据提取模型外壳，也尝试了纱线模型的合并、拼接与阵列。",
+      en: "Extracting shells from finite element data, with experiments in merging, splicing and arraying yarn models.",
+    },
+    image: "/images/projects/finite-elements.png",
+    imageAlt: {
+      zh: "有限元模型的表面网格、法向与单元选中效果",
+      en: "Surface mesh, normals and a selected element in the finite element viewer",
+    },
+  },
+] satisfies {
+  repo: string;
+  title: I18n;
+  body: I18n;
+  image: string;
+  imageAlt: I18n;
+}[];
 
 export const aboutConfig = {
   name: { zh: "昱安", en: "Yu'an" } as I18n,
@@ -117,16 +166,16 @@ export const aboutConfig = {
   },
   past: {
     note: {
-      zh: "有些已经完成，有些留下了一点遗憾，不过它们都算是这段经历的一部分。",
-      en: "Some were completed, others left a little regret — all of them are part of the journey.",
+      zh: "有些已经完成，有些还在迭代，也有一些留下了遗憾。这里记录它们走到的地方。",
+      en: "Some are complete, some are still evolving, and others left a little regret. This is where they have reached.",
     } as I18n,
     cards: [
       {
         kind: "patents",
-        title: { zh: "参与过的专利", en: "Patents I contributed to" },
+        title: { zh: "从技术方案到专利撰写", en: "From technical ideas to patent drafting" },
         body: {
-          zh: "围绕三维网格、牙模几何与数据标注的一些尝试。点击这一帧，查看证书和专利记录。",
-          en: "Experiments with 3D meshes, dental geometry and data annotation. Open this frame for certificates and patent records.",
+          zh: "围绕三维网格、样条线建模与数据标注，多数专利的技术方案与申请文本由我独立完成，署名包括第一、第二发明人。",
+          en: "Work on 3D meshes, spline modeling and data annotation. I independently developed the technical solutions and drafted the application text for most of these patents, listed as first- or second-named inventor.",
         },
         image: "/images/blogimages/welcome_xuanyao.jpg",
       },
@@ -148,6 +197,7 @@ export const aboutConfig = {
           en: "Losing control during game development, rolling back, and rethinking strategy.",
         },
         postSlug: "0817",
+        imageFit: "contain",
         link: { href: "/blog/0817", label: { zh: "阅读开发记录", en: "Read the notes" } },
       },
       {
@@ -159,6 +209,20 @@ export const aboutConfig = {
         },
         postSlug: "0930",
         link: { href: "/blog/0930", label: { zh: "了解这款游戏", en: "About the game" } },
+      },
+      {
+        kind: "current",
+        date: "2026.10",
+        title: { zh: "爱与关系探索", en: "Love and relationships" },
+        body: {
+          zh: "把关于依附、爱情故事和相处方式的学习，做成三个可以亲手探索的互动章节。",
+          en: "Turning what I learn about attachment, love stories and relationships into three interactive chapters. A small project I continue to refine.",
+        },
+        image: "/images/love-explorer/companions.webp",
+        link: {
+          href: "/friendship_links/love",
+          label: { zh: "进入爱与关系探索", en: "Explore love and relationships" },
+        },
       },
       {
         date: "Next",

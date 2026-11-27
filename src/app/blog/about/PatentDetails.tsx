@@ -9,10 +9,24 @@ export function PatentDetails({ t, image }: { t: (value: I18n) => string; image:
       <header className="yu-patent-details__head">
         <p className="oo-label">Archive / Frame 01 — Patents</p>
         <h2 id="yu-patent-dialog-title">
-          {t({ zh: "参与过的专利", en: "Patents I contributed to" })}
+          {t({ zh: "技术方案与专利撰写", en: "Technical solutions and patent drafting" })}
         </h2>
         <Watermark kind="axes" className="yu-watermark--patents" />
       </header>
+      <div className="yu-patent-contribution">
+        <p>
+          {t({
+            zh: "这些专利围绕三维网格、样条线建模与数据标注展开。其中大部分的技术方案与申请文本由我独立完成。",
+            en: "These patents cover 3D meshes, spline modeling and data annotation. I independently developed the technical solutions and drafted the application text for most of them.",
+          })}
+        </p>
+        <p>
+          {t({
+            zh: "下方保留申请文件中的发明人顺序。部分申请按公司内部署名安排，由公司董事长列为第一发明人，我列为第二发明人。",
+            en: "The records below retain the inventor order in the filings. Under the company's internal attribution arrangements, some applications list the company chairman first and me second.",
+          })}
+        </p>
+      </div>
       <div className="yu-patents-grid">
         <figure className="oo-plate yu-patent-plate">
           {["tl", "tr", "bl", "br"].map((corner) => (

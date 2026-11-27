@@ -26,9 +26,9 @@ tags: [简介, 独立开发, 技术, 生活]
 
 ## 一些过去的尝试
 
-一路探索技术和产品的过程中，也做过一些现在回头看仍然很有意义的事情。
+一路探索技术和产品，也留下了一些值得记录的作品与尝试。
 
-有些已经完成，有些留下了一点遗憾，不过它们都算是这段经历的一部分。
+有些已经完成，有些还在迭代，也有一些留下了遗憾。
 
 ![一些过往](/images/blogimages/welcome_xuanyao.jpg)
 
@@ -103,9 +103,9 @@ Rather than simply learning how a technology works, I prefer experimenting with 
 
 ## Some Past Experiments
 
-Over the years, I have worked on different technical and product-related experiments.
+Over the years, I have built projects and explored ideas worth keeping a record of.
 
-Some were completed, while others were left with a little regret.
+Some are complete, some are still evolving, and others left a little regret.
 
 Still, all of them became part of the experience.
 

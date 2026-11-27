@@ -6,7 +6,13 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { MotionConfig } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { aboutConfig as C, type AboutSection, type I18n, type Lang } from "@/content/about";
+import {
+  aboutConfig as C,
+  openSourceProjects,
+  type AboutSection,
+  type I18n,
+  type Lang,
+} from "@/content/about";
 import { PastCarousel, type PastCard } from "./PastCarousel";
 import { GeometryStudy } from "./GeometryStudy";
 import { Icon, Reveal, RollNumber, SectionHead, Watermark, custom, pad } from "./reference-parts";
@@ -17,7 +23,7 @@ const EMPTY: AboutSection = { title: "", paragraphs: [], bullets: [], images: []
 const CHAPTERS = [
   ["ab-hero", "Profile"],
   ["ab-now", "Now"],
-  ["ab-past", "Past"],
+  ["ab-past", "Work"],
   ["ab-site", "README"],
   ["ab-later", "Later"],
   ["ab-fin", "Fin"],
@@ -311,13 +317,43 @@ function Now({
             </ul>
             {i === 1 && (
               <>
+                <ul className="oo-repos yu-projects">
+                  {openSourceProjects.map((project) => (
+                    <li key={project.repo}>
+                      <a
+                        className="oo-repo yu-project"
+                        href={`${C.github}/${project.repo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="yu-project__image">
+                          <img
+                            src={project.image}
+                            alt={t(project.imageAlt)}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                        <span className="yu-project__body">
+                          <span className="oo-repo__top">
+                            <Icon kind="github" size={14} />
+                            <span className="oo-repo__slug">{project.repo}</span>
+                            <Icon kind="arrow" className="oo-repo__arrow" size={14} />
+                          </span>
+                          <span className="oo-repo__name">{t(project.title)}</span>
+                          <span className="oo-repo__desc">{t(project.body)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
                 <a
                   className="oo-panel__more"
                   href={C.github}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t({ zh: "我的开源项目", en: "My projects" })}
+                  {t({ zh: "查看全部 GitHub 项目", en: "All projects on GitHub" })}
                   <Icon kind="arrow" size={16} />
                 </a>
                 <blockquote className="oo-quote">
@@ -354,7 +390,7 @@ function Now({
                   </span>
                   <span className="oo-latest__title">{t(latest.title)}</span>
                   <span className="oo-latest__count">
-                    {t({ zh: "阅读开发记录", en: "Read the story" })}
+                    {latest.link ? t(latest.link.label) : t({ zh: "查看项目", en: "View project" })}
                     <Icon kind="arrow" size={16} />
                   </span>
                 </span>
@@ -487,7 +523,7 @@ function Fin({ t, lang, onCopy }: { t: Translate; lang: Lang; onCopy: () => void
                 <span className="oo-door__title">{item[lang]}</span>
                 <span className="oo-door__en">{lang === "zh" ? item.en : item.zh}</span>
                 <Icon
-                  kind={item.href.startsWith("http") ? "arrow" : "right"}
+                  kind="arrow"
                   size={16}
                   className="oo-door__arrow"
                 />
@@ -519,6 +555,24 @@ function Colophon({ t }: { t: Translate }) {
         en: "Paper, ink and amber. Light and dark follow the site theme.",
       }),
     },
+    {
+      zh: "版式参考",
+      en: "Layout",
+      text: (
+        <a
+          className="oo-link"
+          href="https://dawnmoon.top/about.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t({
+            zh: "版式灵感来自 DawnMoon 的关于页",
+            en: "Layout inspired by DawnMoon’s About page",
+          })}
+          <Icon size={12} className="oo-link__arrow" />
+        </a>
+      ),
+    },
   ];
   return (
     <section id="ab-colophon" className="oo-colo oo-block" aria-labelledby="oo-colo-title">
@@ -536,7 +590,7 @@ function Colophon({ t }: { t: Translate }) {
         >
           {[
             { glyph: "Aa", name: "Newsreader", kind: "latin", role: "Latin & numerals" },
-            { glyph: "昱", name: "Noto Serif SC", kind: "sc", role: "CJK" },
+            { glyph: "昱", name: "Noto Serif SC", kind: "sc", role: "Chinese Text" },
             { glyph: "{ }", name: "JetBrains Mono", kind: "mono", role: "Labels & code" },
           ].map((spec) => (
             <Reveal as="li" className="oo-colo__spec" key={spec.name}>
@@ -578,7 +632,10 @@ export function AboutExperience({ sections, cards }: Props) {
   const t: Translate = (value) => value[lang];
   const sec = (key: keyof typeof C.sectionTitles.zh) =>
     sections[lang][C.sectionTitles[lang][key]] ?? EMPTY;
-  const latest = [...cards].reverse().find((card) => card.postSlug);
+  const latest =
+    cards.find((card) => card.kind === "current") ||
+    [...cards].reverse().find((card) => card.postSlug);
+  const indieGame = cards.find((card) => card.postSlug === "0930");
 
   useEffect(() => {
     setMounted(true);
@@ -724,7 +781,7 @@ export function AboutExperience({ sections, cards }: Props) {
             count={cards.length}
             onCopy={copyEmail}
           />
-          <Now s={sec("now")} t={t} latest={latest} lang={lang} />
+          <Now s={sec("now")} t={t} latest={indieGame} lang={lang} />
           <PastCarousel
             cards={cards}
             t={t}

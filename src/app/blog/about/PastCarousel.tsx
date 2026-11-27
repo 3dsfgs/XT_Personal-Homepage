@@ -130,7 +130,7 @@ export function PastCarousel({
     <section id="ab-past" className="oo-meet oo-block" aria-labelledby="oo-past-title">
       <Watermark kind="axes" className="yu-watermark--past" />
       <div className="oo-meet__head">
-        <SectionHead id="oo-past-title" no={3} label="Past" title={title} />
+        <SectionHead id="oo-past-title" no={3} label="Work" title={title} />
         <div className="oo-meet__controls">
           <span className="oo-meet__count">
             <span className="oo-sr" aria-live="polite">
@@ -176,8 +176,8 @@ export function PastCarousel({
           role="region"
           aria-roledescription="carousel"
           aria-label={t({
-            zh: "过去的尝试，使用左右方向键切换",
-            en: "Past experiments. Use left and right arrows to navigate.",
+            zh: "作品与尝试，使用左右方向键切换",
+            en: "Projects and experiments. Use left and right arrows to navigate.",
           })}
           onKeyDown={(event) => {
             if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
@@ -270,7 +270,7 @@ export function PastCarousel({
                     <FrameImage
                       src={card.image}
                       alt={t(card.title)}
-                      contain={card.kind === "patents"}
+                      contain={card.kind === "patents" || card.imageFit === "contain"}
                       onOpen={() => setOpened(card)}
                     />
                   </div>
