@@ -111,6 +111,63 @@ export function PastCarousel({
   }, []);
 
   useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof IntersectionObserver === "undefined") return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const films = Array.from(track.querySelectorAll<HTMLElement>(".oo-reel__film"));
+    const finish = (film: HTMLElement) => {
+      film.dataset.reelState = "settled";
+      film.style.removeProperty("--reel-delay");
+    };
+    const finishPlaying = () => {
+      films.filter((film) => film.dataset.reelState === "playing").forEach(finish);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      let visibleOrder = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.22) continue;
+        const film = entry.target as HTMLElement;
+        observer.unobserve(film);
+        if (motion.matches || dragRef.current || document.hidden) {
+          finish(film);
+          continue;
+        }
+        film.style.setProperty("--reel-delay", `${Math.min(visibleOrder, 3) * 75}ms`);
+        film.dataset.reelState = "playing";
+        visibleOrder += 1;
+      }
+    }, { threshold: 0.22 });
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.animationName === "yu-film-unroll" && event.target instanceof HTMLElement) {
+        finish(event.target);
+      }
+    };
+    const onMotionChange = () => {
+      if (!motion.matches) return;
+      observer.disconnect();
+      films.forEach(finish);
+    };
+
+    if (motion.matches) films.forEach(finish);
+    else films.filter((film) => !film.dataset.reelState).forEach((film) => observer.observe(film));
+
+    track.addEventListener("animationend", onAnimationEnd);
+    track.addEventListener("pointerdown", finishPlaying, true);
+    track.addEventListener("keydown", finishPlaying, true);
+    track.addEventListener("focusin", finishPlaying);
+    motion.addEventListener("change", onMotionChange);
+    return () => {
+      observer.disconnect();
+      finishPlaying();
+      track.removeEventListener("animationend", onAnimationEnd);
+      track.removeEventListener("pointerdown", finishPlaying, true);
+      track.removeEventListener("keydown", finishPlaying, true);
+      track.removeEventListener("focusin", finishPlaying);
+      motion.removeEventListener("change", onMotionChange);
+    };
+  }, [cards]);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (opened && !dialog.open) dialog.showModal();
