@@ -1,0 +1,90 @@
+.april-arm { transform-origin: 51px 79px; }
+.april-arm-far { transform-origin: 65px 76px; }
+.april-shoulders { transform-origin: 54px 129px; }
+.april-leg-far { transform: translateX(10px); }
+.april-keyboard { transform-origin: 121px 180px; }
+.april-mouse { transform-origin: 153px 165px; }
+
+@media (min-width: 1100px) {
+  .recap-illustration.recap-illustration-april { width: min(100%, 40rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recap-paint-playing .recap-april-corridor {
+    animation: april-depart .45s 3s ease-in-out both;
+  }
+  .recap-paint-playing .recap-april-cafe {
+    animation: april-depart .45s 3s ease-in-out reverse both;
+  }
+  .recap-paint-playing .april-walk {
+    animation: april-forward 2.7s .22s linear both;
+  }
+  .recap-paint-playing .april-leg {
+    animation: april-step .9s .22s linear 3 both;
+  }
+  .recap-paint-playing .april-leg-far {
+    animation-name: april-step-back;
+  }
+  .recap-paint-playing .april-arm {
+    animation: april-arm .9s .22s ease-in-out 3 both;
+  }
+  .recap-paint-playing .april-arm-far {
+    animation: april-sleeve .9s .22s ease-in-out 3 both;
+  }
+  .recap-paint-playing .april-shoulders {
+    animation: april-bob .45s .22s ease-in-out 6 both;
+  }
+  .recap-paint-playing .april-follow,
+  .recap-paint-playing .april-follow :is(.april-leg, .april-arm, .april-arm-far, .april-shoulders) {
+    animation-delay: .37s;
+  }
+  .recap-paint-playing .april-mouse { animation: april-mouse 1.6s 3.5s ease-in-out infinite; }
+  .recap-paint-playing .april-keyboard { animation: april-type 1.3s 3.44s ease-in-out infinite; }
+  .recap-paint-playing .april-display { animation: april-light 2.7s 3s ease-in-out infinite; }
+  .recap-paint-playing .april-gamer path[pathLength="1"] {
+    animation: recap-ink .66s 3s ease-out backwards;
+  }
+}
+
+@keyframes april-forward {
+  from { transform: translateX(0); }
+  to { transform: translateX(195px); }
+}
+@keyframes april-step {
+  0%, 100% { d: var(--step-0); }
+  25% { d: var(--step-1); }
+  50% { d: var(--step-2); }
+  75% { d: var(--step-3); }
+}
+@keyframes april-step-back {
+  0%, 100% { d: var(--step-2); }
+  25% { d: var(--step-3); }
+  50% { d: var(--step-0); }
+  75% { d: var(--step-1); }
+}
+@keyframes april-arm {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(-25deg); }
+}
+@keyframes april-sleeve {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(38deg); }
+}
+@keyframes april-bob {
+  50% { transform: translateY(-2.4px) rotate(-1.5deg); }
+}
+@keyframes april-depart {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes april-type {
+  18%, 42%, 62% { transform: rotate(-2.7deg); }
+  26%, 50%, 72% { transform: rotate(.6deg); }
+}
+@keyframes april-mouse {
+  16%, 59% { transform: rotate(-1.9deg); }
+  25%, 69% { transform: rotate(.5deg); }
+}
+@keyframes april-light {
+  50% { opacity: .45; }
+}

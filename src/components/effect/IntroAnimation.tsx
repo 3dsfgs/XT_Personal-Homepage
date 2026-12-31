@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { scheduleFireworks } from "./new-year-fireworks";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -19,14 +20,19 @@ export function IntroAnimation({
   duration?: number;
 }) {
   const [visible, setVisible] = useState(true);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setVisible(false), duration);
     return () => window.clearTimeout(timer);
   }, [duration]);
 
+  useEffect(() => {
+    if (revealed) return scheduleFireworks();
+  }, [revealed]);
+
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => setRevealed(true)}>
       {visible ? (
         <motion.div
           data-no-background-interaction=""

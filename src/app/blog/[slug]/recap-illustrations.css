@@ -1,0 +1,234 @@
+.recap-illustration {
+  width: 100%;
+  margin: .9rem 0 1.65rem;
+  overflow: clip;
+}
+
+.recap-illustration > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Reserve one frame during playback and stack all the stills when motion
+   is disabled. The text never moves during a change of scene. */
+@media (prefers-reduced-motion: no-preference) {
+  .recap-illustration-april, .recap-illustration-friends { display: grid; }
+  :is(.recap-illustration-april, .recap-illustration-friends) > svg {
+    grid-area: 1 / 1;
+  }
+  .recap-april-corridor, .recap-wall, .recap-photo { opacity: 0; }
+}
+
+@media (min-width: 1100px) {
+  .recap-illustration {
+    width: calc(100% + min(5vw, 4rem));
+    margin-inline-start: calc(-1 * min(5vw, 4rem));
+  }
+}
+
+@media (max-width: 600px) {
+  .recap-illustration {
+    margin-block: .55rem 1.2rem;
+  }
+
+  .recap-illustration-boat > svg {
+    width: 121%;
+    max-width: none;
+    margin-inline-start: -9%;
+  }
+}
+
+.recap-illustration-train svg {
+  color: #415750;
+}
+
+.recap-train-interior {
+  stroke: #617d70;
+  opacity: .86;
+}
+
+.recap-train-scenery {
+  stroke: #628274;
+}
+
+.recap-train-trees { opacity: .57; }
+.recap-train-poles { opacity: .64; }
+
+.recap-train-passenger {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recap-illustration-train.recap-paint-playing .recap-train-passenger {
+    stroke-dasharray: 100 100;
+    animation: recap-train-draw 1.2s linear both, recap-train-settle 4.5s 2.2s ease-in-out infinite;
+  }
+
+  .recap-illustration-train.recap-paint-playing .recap-train-wash {
+    animation: recap-appear .58s .42s ease-out backwards;
+  }
+
+  .recap-illustration-train.recap-paint-playing .recap-train-interior {
+    animation: recap-train-interior-in .55s 1.15s ease-out both;
+  }
+
+  .recap-illustration-train.recap-paint-playing .recap-train-scenery {
+    animation: recap-train-scenery-in .2s 1.7s ease-out both;
+  }
+
+  .recap-illustration-train.recap-paint-playing .recap-train-strip {
+    animation: recap-train-travel var(--travel-duration) 1.8s linear infinite;
+  }
+}
+
+.recap-train-mountains { --travel-duration: 5s; }
+.recap-train-trees { --travel-duration: 3s; }
+.recap-train-poles { --travel-duration: 2s; }
+
+@keyframes recap-train-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes recap-train-settle {
+  0%, 58%, 100% { d: var(--train-passenger-rest); }
+  78% { d: var(--train-passenger-settled); }
+}
+
+@keyframes recap-train-interior-in {
+  from { opacity: 0; }
+  to { opacity: .86; }
+}
+
+@keyframes recap-train-scenery-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes recap-train-travel {
+  to { transform: translateX(-360px); }
+}
+
+@media (min-width: 1100px) {
+  .recap-illustration.recap-illustration-train {
+    width: min(100%, 40rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .recap-illustration-train svg {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+/* Use unit-length strokes. After the reveal, remove the dash entirely so the
+   same pen works for the short facial details and the full curve of the hull. */
+@keyframes recap-ink {
+  from { stroke-dasharray: 1.01 1.01; stroke-dashoffset: 1.01; }
+  to { stroke-dasharray: 1.01 1.01; stroke-dashoffset: 0; }
+}
+
+@keyframes recap-appear {
+  from { opacity: .06; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recap-paint-playing [data-ink] {
+    animation: recap-appear .4s var(--start, 0s) ease-out backwards;
+  }
+
+  .recap-paint-playing :where([data-ink] path[pathLength="1"]) {
+    animation: recap-ink .7s var(--start, 0s) ease-out backwards;
+  }
+
+  .recap-paint-playing :where([data-ink] path:nth-child(3n + 2)) {
+    animation-delay: calc(var(--start, 0s) + .08s);
+  }
+
+  .recap-paint-playing :where([data-ink] path:nth-child(3n)) {
+    animation-delay: calc(var(--start, 0s) + .16s);
+  }
+
+  .recap-lake [data-ink="rim"] { --start: .08s; }
+  .recap-lake [data-ink="self"] { --start: .25s; }
+  .recap-lake [data-ink="hand"] { --start: .58s; }
+  .recap-lake [data-ink="water"] { --start: .34s; }
+  .recap-lake [data-ink="first"] { --start: .52s; }
+  .recap-lake [data-ink="second"] { --start: .72s; }
+  .recap-lake [data-ink="far"] { --start: .96s; }
+
+  .recap-paint-playing .lake-craft {
+    transform-origin: 424px 292px;
+    animation: lake-drift 2.55s 1.2s ease-in-out infinite;
+  }
+  .recap-paint-playing .lake-willow {
+    transform-origin: 141px 23px;
+    animation: lake-wind 4.7s ease-in-out infinite;
+  }
+  .recap-paint-playing .lake-look {
+    transform-origin: 465px 166px;
+    animation: lake-wind 5.3s 1.6s ease-in-out infinite reverse;
+  }
+  .recap-paint-playing .lake-far-face, .recap-paint-playing .lake-near-face {
+    transform-origin: 341px 152px;
+    animation: lake-wind 3.2s 1.4s ease-in-out infinite;
+  }
+  .recap-paint-playing .lake-near-face {
+    transform-origin: 234px 175px;
+    animation-direction: reverse;
+  }
+  .recap-paint-playing .recap-lake .lake-glints,
+  .recap-paint-playing .recap-lake .lake-surface {
+    animation: lake-light 2.5s ease-in-out infinite alternate;
+  }
+  .recap-paint-playing .recap-lake .lake-trail,
+  .recap-paint-playing .recap-lake .lake-trail2 {
+    animation: lake-wake 2.9s ease-out infinite;
+  }
+  .recap-paint-playing .recap-lake .lake-trail2 { animation-delay: -1.45s; }
+  .recap-paint-playing .recap-lake :is(.lake-leg-near, .lake-leg-far, .lake-leg-near-2, .lake-leg-far-2, .lake-wrist-far, .lake-wrist-near) {
+    animation: lake-pedal 1.36s 1.5s ease-in-out infinite;
+  }
+  .recap-paint-playing .recap-lake .lake-leg-far,
+  .recap-paint-playing .recap-lake .lake-leg-near-2,
+  .recap-paint-playing .recap-lake .lake-wrist-near { animation-direction: reverse; }
+}
+
+@keyframes lake-drift {
+  25% { transform: translate(2px, 3.4px) rotate(.6deg); }
+  75% { transform: translate(-2px, -3.4px) rotate(-.6deg); }
+}
+@keyframes lake-wind {
+  25% { transform: rotate(3.6deg); }
+  75% { transform: rotate(-3.6deg); }
+}
+@keyframes lake-wake {
+  0% { transform: translate(12px, 0); opacity: 0; }
+  28%, 60% { opacity: .86; }
+  100% { transform: translate(-32px, 9px); opacity: 0; }
+}
+@keyframes lake-light {
+  from { transform: translate(-3px, 0); opacity: .48; }
+  to { transform: translate(4px, 1px); opacity: 1; }
+}
+
+/* The gunwale hides the ankles. Keep hips and elbows anchored while each
+   knee and the hand resting on it follow opposite parts of the pedal cycle. */
+.lake-leg-near { transform-origin: 314px 227px; }
+.lake-leg-far { transform-origin: 330px 218px; }
+.lake-leg-near-2 { transform-origin: 226px 250px; }
+.lake-leg-far-2 { transform-origin: 264px 246px; }
+.lake-wrist-far { transform-origin: 345px 196px; }
+.lake-wrist-near { transform-origin: 252px 224px; }
+@keyframes lake-pedal {
+  25% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}

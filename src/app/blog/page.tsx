@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/blog";
+import { AnnualCard } from "./AnnualCard";
 
 export const metadata = {
   title: "博客 | remio-home",
@@ -26,7 +27,9 @@ export default function BlogPage() {
 
         <section className="grid gap-4 md:grid-cols-2">
           {posts.length ? (
-            posts.map((post) => (
+            posts.map((post) => post.slug === "2026_end" ? (
+              <AnnualCard key={post.slug} post={post} />
+            ) : (
               <Link
                 key={post.slug}
                 href={post.slug === "welcome" ? "/blog/about" : `/blog/${post.slug}`}

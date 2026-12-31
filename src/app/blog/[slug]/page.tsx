@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog";
+import { AnnualRecap } from "./AnnualRecap";
+import { addRecapIllustrations } from "./recap-illustrations";
 
 export function generateStaticParams() {
   return getBlogPosts().map((post) => ({ slug: post.slug }));
@@ -17,6 +19,14 @@ export async function generateMetadata({
   if (!post) {
     return {
       title: "文章不存在 | remio-home",
+    };
+  }
+
+  if (slug === "2026_end") {
+    return {
+      title: "2026：那些值得记住的日子 | 年度回忆",
+      description:
+        "一年里真正快乐的日子不多，但每一天都很珍贵。记录 2026 年的相遇、尝试与回望。",
     };
   }
 
@@ -37,6 +47,10 @@ export default async function BlogPostPage({
   const post = getBlogPostBySlug(slug);
 
   if (!post) notFound();
+
+  if (slug === "2026_end") {
+    return <AnnualRecap html={addRecapIllustrations(post.html)} />;
+  }
 
   return (
     <main className="relative min-h-screen px-5 pb-16 pt-24 text-[rgba(var(--mio-text-default),1)] md:px-8">

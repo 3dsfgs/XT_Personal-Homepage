@@ -1,0 +1,268 @@
+@media (prefers-reduced-motion: no-preference) {
+
+  .recap-paint-playing .recap-dinner {
+    animation: recap-dinner-out .56s 4.25s ease-in-out both;
+  }
+  .recap-paint-playing .recap-wall {
+    animation: recap-climb-in 4.2s 4.25s ease-in-out both;
+  }
+  .recap-paint-playing .recap-photo {
+    animation: recap-dinner-out .6s 7.9s ease-out reverse both;
+  }
+  .recap-paint-playing .recap-shutter {
+    animation: recap-snap .43s 8.73s ease-out;
+  }
+  .recap-dinner [data-ink="room"], .recap-talk [data-ink="stage"] { --start: .44s; }
+  .recap-dinner [data-ink="meal"] { --start: .21s; }
+  .recap-dinner [data-ink="reach"] { --start: .39s; }
+  .recap-photo [data-ink] { --start: 7.96s; }
+  .recap-talk [data-ink="audience"] { --start: .66s; }
+
+  .recap-paint-playing .recap-bite,
+  .recap-paint-playing .recap-chopsticks,
+  .recap-paint-playing .recap-diner-sleeve,
+  .recap-paint-playing .recap-diner-lean {
+    transform-origin: 197px 228px;
+    animation: recap-bite 1.8s .56s ease-in-out 2;
+  }
+  .recap-paint-playing .recap-chopsticks {
+    transform-origin: 276px 185px;
+    animation-name: recap-pick-up;
+  }
+  .recap-paint-playing .recap-diner-sleeve {
+    transform-origin: 176px 162px;
+    animation-name: recap-reach;
+  }
+  .recap-paint-playing .recap-diner-lean {
+    transform-origin: 194px 135px;
+    animation-name: recap-lean;
+  }
+  .recap-paint-playing .recap-diner-cup {
+    transform-origin: 557px 177px;
+    animation: recap-toast 3.8s .6s ease-in-out;
+  }
+  .recap-paint-playing .recap-diner-nod {
+    transform-origin: 532px 126px;
+    animation: recap-nod 2s .46s ease-in-out 2;
+  }
+  .recap-paint-playing .recap-steam {
+    animation: recap-steam 1.6s .25s linear 3;
+  }
+
+  .recap-paint-playing .recap-hike {
+    animation: recap-climb 3.2s 4.65s linear both;
+  }
+  .recap-paint-playing .recap-boot {
+    animation: recap-tread 1.6s 4.65s linear 2 both;
+  }
+  .recap-paint-playing .recap-boot-back {
+    animation-name: recap-tread-back;
+  }
+  .recap-paint-playing .recap-hiker {
+    transform-origin: -9px -88px;
+    animation: recap-hike-lean .8s 4.65s ease-in-out 4;
+  }
+  .recap-paint-playing .recap-hike-arm {
+    transform-origin: 9px -130px;
+    animation: recap-hike-reach 1.6s 4.65s ease-in-out 2;
+  }
+
+  .recap-paint-playing .recap-explain {
+    transform-origin: 230px 169px;
+    animation: recap-gesture 4.4s .1s ease-in-out infinite both;
+  }
+  .recap-paint-playing .recap-speaker {
+    transform-origin: 247px 188px;
+    animation: recap-speak 4.4s .1s ease-in-out infinite both;
+  }
+}
+
+@keyframes recap-dinner-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes recap-climb-in {
+  0%, 100% { opacity: 0; }
+  13%, 87% { opacity: 1; }
+}
+@keyframes recap-snap {
+  0%, 100% { opacity: 0; }
+  23% { opacity: .7; }
+}
+@keyframes recap-bite {
+  44%, 58% { transform: translate(-54px, 6px) rotate(-28deg); }
+}
+@keyframes recap-reach {
+  44%, 58% { transform: rotate(43deg); }
+}
+@keyframes recap-pick-up {
+  44%, 58% { transform: rotate(-16deg); }
+}
+@keyframes recap-lean {
+  44%, 58% { transform: rotate(7deg); }
+}
+@keyframes recap-toast {
+  48%, 66% { transform: rotate(16deg); }
+}
+@keyframes recap-nod {
+  42% { transform: rotate(-5deg); }
+}
+@keyframes recap-steam {
+  from { transform: translateY(8px); opacity: 0; }
+  33%, 62% { opacity: .9; }
+  to { transform: translateY(-17px); opacity: 0; }
+}
+@keyframes recap-climb { to { transform: translate(168px, -56px); } }
+@keyframes recap-tread {
+  0%, 100% { d: var(--step-up-0); }
+  25% { d: var(--step-up-1); }
+  50% { d: var(--step-up-2); }
+  75% { d: var(--step-up-3); }
+}
+@keyframes recap-tread-back {
+  0%, 100% { d: var(--step-up-2); }
+  25% { d: var(--step-up-3); }
+  50% { d: var(--step-up-0); }
+  75% { d: var(--step-up-1); }
+}
+@keyframes recap-hike-lean {
+  42% { transform: translateY(-1.5px) rotate(2deg); }
+}
+@keyframes recap-hike-reach {
+  10%, 90% { transform: rotate(-14deg); }
+  55% { transform: rotate(27deg); }
+}
+@keyframes recap-gesture {
+  0%, 20%, 94%, 100% { transform: rotate(-26deg); }
+  43%, 68% { transform: rotate(-3deg); }
+  53% { transform: rotate(-10deg); }
+}
+@keyframes recap-speak {
+  0%, 20%, 94%, 100% { transform: rotate(3.5deg); }
+  55%, 65% { transform: rotate(-1deg); }
+}
+
+/* The travel distance is measured in the CSS width of a panel. Each panel
+   fills the reader on desktop. On phones show at least 480 of 840 units,
+   enough for the whole car and an inset on either side at the final stop. */
+.garden-pan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-pan {
+    --panel: clamp(100%, 34rem, 175%);
+    display: flex;
+    width: 100%;
+  }
+  .garden-pan svg {
+    width: var(--panel);
+  }
+  .recap-paint-playing .garden-pan {
+    animation: garden-scroll 14.5s 1.2s cubic-bezier(.26, .18, .77, .85) both;
+  }
+  .recap-paint-playing .garden-rest {
+    transform-origin: 148px 167px;
+    animation: garden-sun 3.6s ease-in-out;
+  }
+  .recap-paint-playing .garden-steam {
+    animation: recap-steam 1.6s ease-in-out 3;
+  }
+  .recap-paint-playing .garden-tend {
+    transform-origin: 574px 139px;
+    animation: garden-tend 1.7s 1s ease-in-out 3;
+  }
+  .recap-paint-playing .garden-flowers {
+    transform-origin: 715px 201px;
+    animation: lake-wind 3s .7s ease-in-out 2;
+  }
+  .recap-paint-playing .garden-wave {
+    transform-origin: 137px 101px;
+    animation: garden-wave 1.7s 3.7s ease-in-out 2;
+  }
+  .recap-paint-playing .garden-listen {
+    transform-origin: 568px 91px;
+    animation: lake-wind 1.8s 4.9s ease-in-out 3;
+  }
+  .recap-paint-playing .garden-notes {
+    animation: recap-steam 2.35s 5.1s ease-out 2;
+  }
+  .recap-paint-playing .garden-bulbs {
+    animation: garden-lights 2.5s 8s ease-in-out 2;
+  }
+  .recap-paint-playing .garden-cheers-left,
+  .recap-paint-playing .garden-cheers-right {
+    transform-origin: 344px 132px;
+    animation: garden-toast 2.6s 8.9s ease-in-out;
+  }
+  .recap-paint-playing .garden-cheers-right {
+    transform-origin: 489px 130px;
+    animation-name: garden-toast-reply;
+  }
+  .recap-paint-playing .garden-taste {
+    transform-origin: 186px 136px;
+    animation: garden-taste 2s 8s ease-in-out 2;
+  }
+  .recap-paint-playing .garden-car {
+    animation: garden-drive 2.42s 13.37s cubic-bezier(.33, .07, .58, .93) both;
+  }
+  .recap-paint-playing .garden-tyre {
+    animation: garden-roll 2.42s 13.37s cubic-bezier(.33, .07, .58, .93) both;
+  }
+  .recap-paint-playing .garden-car-body {
+    animation: garden-engine .81s 13.37s ease-in-out 4;
+  }
+  .recap-paint-playing .garden-speed {
+    animation: garden-dust .81s 13.37s linear 3 both;
+  }
+  .recap-paint-playing .garden-tree {
+    transform-origin: 124px 110px;
+    animation: lake-wind 4.9s 11.2s ease-in-out infinite;
+  }
+}
+
+@keyframes garden-scroll {
+  to { transform: translateX(calc(100% - 4 * var(--panel))); }
+}
+@keyframes garden-sun {
+  50% { transform: rotate(-3deg); }
+}
+@keyframes garden-tend {
+  40% { transform: rotate(5deg); }
+  72% { transform: rotate(-4deg); }
+}
+@keyframes garden-wave {
+  0%, 100% { transform: rotate(18deg); }
+  45%, 65% { transform: rotate(0deg); }
+}
+@keyframes garden-lights {
+  50% { fill: #e6b369; }
+}
+@keyframes garden-toast {
+  42%, 55% { transform: translateX(11px) rotate(-6deg); }
+}
+@keyframes garden-toast-reply {
+  42%, 55% { transform: translateX(-10px) rotate(6deg); }
+}
+@keyframes garden-taste {
+  53% { transform: rotate(-7deg); }
+}
+@keyframes garden-drive {
+  from { transform: translateX(-266px); }
+  to { transform: translateX(10px); }
+}
+@keyframes garden-roll {
+  to { transform: rotate(659deg); }
+}
+@keyframes garden-engine {
+  50% { transform: translateY(1.55px); }
+}
+@keyframes garden-dust {
+  from { transform: translateX(4px); opacity: 0; }
+  45% { opacity: 1; }
+  to { transform: translateX(-32px); opacity: 0; }
+}
